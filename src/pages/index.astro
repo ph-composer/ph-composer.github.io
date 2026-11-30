@@ -1,0 +1,184 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const repoUrl = "https://github.com/ph-composer/ph-composer-skp";
+const releasesUrl = `${repoUrl}/releases`;
+const helpUrl = `${repoUrl}/blob/main/docs/HELP.md`;
+const productUrl = `${repoUrl}/blob/main/docs/PRODUCT.md`;
+const statusUrl = `${repoUrl}/blob/main/planning/STATUS.md`;
+const devUrl = `${repoUrl}/blob/main/docs/DEVELOPMENT.md`;
+const apiUrl = `${repoUrl}/blob/main/docs/API_QUICKSTART.md`;
+const dcoUrl = `${repoUrl}/blob/main/docs/DCO.md`;
+const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">PH-Composer for SketchUp</p>
+        <h1>Model passive buildings in SketchUp.</h1>
+        <p class="hero-lead">
+          PH-Composer for SketchUp is a free, open-source SketchUp extension for authoring Phius
+          passive building models. The SKP file holds the geometry, definitions, and assignments.
+          Export writes HBJSON and a companion report.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href={releasesUrl}>Download / Install</a>
+          <a class="btn btn-secondary" href={repoUrl}>Contribute on GitHub</a>
+        </div>
+        <p class="hero-note">
+          Installation steps and troubleshooting live in <a href={helpUrl}>docs/HELP.md</a>.
+        </p>
+      </div>
+
+      <div class="hero-art">
+        <img
+          src="/img/crane.svg"
+          alt="Isometric stack of pale building blocks on a maple slab with an orange tower crane lowering a green block into place."
+          width="390"
+          height="390"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="what-it-does" class="band band-white">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">What it does</p>
+        <h2>Built around the SketchUp model</h2>
+        <p>
+          Every building record stays in the SketchUp file, with explicit validation before export.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="feature-card">
+          <span class="card-index">01</span>
+          <h3>The SKP owns the model</h3>
+          <p>
+            Group envelope geometry into Zones, classify Faces, solve adjacencies, and assign
+            Assemblies, Window Types, thermal bridge psi-values, Shading surfaces, Spaces with
+            iCFA and ventilation rates, Programs, and Mechanical equipment directly in the SKP.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-index">02</span>
+          <h3>Editable local libraries</h3>
+          <p>
+            Enter Materials, Assemblies, and Window Types by hand, or copy definitions from a
+            local library JSON file or hosted provider into the model. Imported records stay
+            editable inside the SKP.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-index">03</span>
+          <h3>HBJSON export and preflight</h3>
+          <p>
+            Run Export preflight to catch blocking findings before writing HBJSON and a companion
+            report. Downstream Passive House exporters consume the HBJSON output.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <span class="card-index">04</span>
+          <h3>Local agent interface</h3>
+          <p>
+            Connect local scripts and coding agents to the running SketchUp model through
+            user-approved grants and a documented local HTTP/JSON interface.
+          </p>
+        </article>
+      </div>
+
+      <p class="section-foot">
+        Read the full workflow in the <a href={productUrl}>modeling guide (docs/PRODUCT.md)</a>.
+      </p>
+    </div>
+  </section>
+
+  <section id="status" class="band band-tinted">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">Project status</p>
+        <h2>Current release state and tested platforms</h2>
+      </div>
+
+      <div class="status-grid">
+        <article class="status-card">
+          <p class="status-label">Release</p>
+          <h3>In active development</h3>
+          <p>
+            No published <code>.rbz</code> release yet. Development builds from <code>main</code>
+            are supported until the first release. Check <a href={releasesUrl}>GitHub Releases</a>
+            for published builds and <a href={statusUrl}>planning/STATUS.md</a> for acceptance
+            records.
+          </p>
+        </article>
+
+        <article class="status-card">
+          <p class="status-label">Platforms</p>
+          <h3>macOS tested first</h3>
+          <p>
+            Tested on SketchUp 2026 for macOS. The code targets SketchUp 2023 and later on macOS.
+            SketchUp 2023 floor verification and Windows host verification are still open; the
+            first release candidate is macOS-only.
+          </p>
+        </article>
+
+        <article class="status-card">
+          <p class="status-label">Independence</p>
+          <h3>Standalone project</h3>
+          <p>
+            Started by <a href="https://www.bldgtyp.com">BLDGTYP, LLC</a>. PH-Composer is
+            independent of Phius and separate from PH-Tools.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contribute" class="band band-white">
+    <div class="container">
+      <div class="contribute-panel">
+        <div>
+          <p class="eyebrow">Build on it</p>
+          <h2>The ground floor is in.</h2>
+          <p>
+            Bring the next block: a feature, a library provider, or an exporter. Built-in features
+            register through the same contribution contracts as third-party extensions.
+          </p>
+        </div>
+
+        <ul class="doc-links">
+          <li>
+            <a href={devUrl}>
+              <span>Development guide</span>
+              <span class="doc-path">docs/DEVELOPMENT.md</span>
+            </a>
+          </li>
+          <li>
+            <a href={apiUrl}>
+              <span>API quickstart</span>
+              <span class="doc-path">docs/API_QUICKSTART.md</span>
+            </a>
+          </li>
+          <li>
+            <a href={dcoUrl}>
+              <span>Developer Certificate of Origin</span>
+              <span class="doc-path">docs/DCO.md</span>
+            </a>
+          </li>
+          <li>
+            <a href={securityUrl}>
+              <span>Security policy</span>
+              <span class="doc-path">docs/SECURITY.md</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

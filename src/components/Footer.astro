@@ -1,0 +1,39 @@
+---
+const repoUrl = "https://github.com/ph-composer/ph-composer-skp";
+const issuesUrl = `${repoUrl}/issues`;
+const licenseUrl = `${repoUrl}/blob/main/docs/LICENSING.md`;
+const brandUsageUrl = "https://github.com/ph-composer/brand/blob/main/BRAND_USAGE.md";
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="/img/lift-plain.svg" alt="" width="24" height="24" />
+        <span>PH-Composer</span>
+      </div>
+
+      <div class="footer-links">
+        <a href={repoUrl}>Repository</a>
+        <a href={issuesUrl}>Issues</a>
+        <a href={licenseUrl}>Licensing</a>
+        <a href={brandUsageUrl}>Brand usage</a>
+        <a href="https://www.bldgtyp.com">BLDGTYP, LLC</a>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>
+        PH-Composer for SketchUp source code and product documentation are licensed under
+        <a href={`${repoUrl}/blob/main/LICENSE`}>AGPL-3.0-or-later</a>. Started by
+        <a href="https://www.bldgtyp.com">BLDGTYP, LLC</a>.
+      </p>
+      <p>
+        The "PH-Composer" name and Lift mark are reserved for official PH-Composer releases.
+        Forks and modified distributions must use a distinct name and icon. Third-party
+        extensions, library providers, and exporters may use nominative phrasing such as
+        "for PH-Composer" (see <a href={brandUsageUrl}>BRAND_USAGE.md</a>).
+      </p>
+    </div>
+  </div>
+</footer>

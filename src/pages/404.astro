@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Page not found | PH-Composer"
+  description="The requested page was not found on PH-Composer."
+  pathname="/404"
+>
+  <section class="not-found">
+    <div class="container">
+      <div class="not-found-card">
+        <p class="eyebrow">404</p>
+        <h1>Page not found.</h1>
+        <p>That address does not exist on this site.</p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="/">Return to home</a>
+          <a class="btn btn-secondary" href="https://github.com/ph-composer/ph-composer-skp">
+            Open GitHub repository
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
