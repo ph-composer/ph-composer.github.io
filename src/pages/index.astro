@@ -19,9 +19,9 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
         <p class="eyebrow">PH-Composer for SketchUp</p>
         <h1>Model passive buildings in SketchUp.</h1>
         <p class="hero-lead">
-          PH-Composer for SketchUp is a free, open-source SketchUp extension for authoring Phius
-          passive building models. The SKP file holds the geometry, definitions, and assignments.
-          Export writes HBJSON and a companion report.
+          PH-Composer for SketchUp is a free, open-source extension for authoring Phius passive
+          building models. The SKP file holds the geometry, definitions, and assignments. Export
+          writes HBJSON and a companion report.
         </p>
         <div class="button-row">
           <a class="btn btn-primary" href={releasesUrl}>Download / Install</a>
@@ -49,7 +49,7 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
         <p class="eyebrow">What it does</p>
         <h2>Built around the SketchUp model</h2>
         <p>
-          Every building record stays in the SketchUp file, with explicit validation before export.
+          All model data stays in the SKP file and passes Export preflight before writing HBJSON.
         </p>
       </div>
 
@@ -59,8 +59,8 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
           <h3>The SKP owns the model</h3>
           <p>
             Group envelope geometry into Zones, classify Faces, solve adjacencies, and assign
-            Assemblies, Window Types, thermal bridge psi-values, Shading surfaces, Spaces with
-            iCFA and ventilation rates, Programs, and Mechanical equipment directly in the SKP.
+            Assemblies, Window Types, and thermal bridge psi-values. Add Shading surfaces, Spaces
+            with iCFA and ventilation rates, Programs, and Mechanical equipment in the same SKP.
           </p>
         </article>
 
@@ -68,9 +68,8 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
           <span class="card-index">02</span>
           <h3>Editable local libraries</h3>
           <p>
-            Enter Materials, Assemblies, and Window Types by hand, or copy definitions from a
-            local library JSON file or hosted provider into the model. Imported records stay
-            editable inside the SKP.
+            Enter Materials, Assemblies, and Window Types by hand, or copy them from a local
+            library JSON file or hosted provider. Imported records stay editable in the SKP.
           </p>
         </article>
 
@@ -94,7 +93,7 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
       </div>
 
       <p class="section-foot">
-        Read the full workflow in the <a href={productUrl}>modeling guide (docs/PRODUCT.md)</a>.
+        Read the full workflow in the <a href={productUrl}>modeling guide</a>.
       </p>
     </div>
   </section>
@@ -111,9 +110,9 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
           <p class="status-label">Release</p>
           <h3>In active development</h3>
           <p>
-            No published <code>.rbz</code> release yet. Development builds from <code>main</code>
-            are supported until the first release. Check <a href={releasesUrl}>GitHub Releases</a>
-            for published builds and <a href={statusUrl}>planning/STATUS.md</a> for acceptance
+            No <code>.rbz</code> release is published yet. Maintainers support development builds
+            from <code>main</code> until the first release. Check <a href={releasesUrl}>GitHub
+            Releases</a> for builds and <a href={statusUrl}>planning/STATUS.md</a> for acceptance
             records.
           </p>
         </article>
@@ -122,9 +121,9 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
           <p class="status-label">Platforms</p>
           <h3>macOS tested first</h3>
           <p>
-            Tested on SketchUp 2026 for macOS. The code targets SketchUp 2023 and later on macOS.
-            SketchUp 2023 floor verification and Windows host verification are still open; the
-            first release candidate is macOS-only.
+            Tested on SketchUp 2026 for macOS. The code targets SketchUp 2023 and later. SketchUp
+            2023 and Windows host testing are still open, so the first release candidate is
+            macOS-only.
           </p>
         </article>
 
