@@ -28,7 +28,18 @@ Automated via `.github/workflows/deploy.yml` on push to `main`:
 
 ## DNS and Custom Domain
 
-Currently served at `https://ph-composer.github.io`. Custom domain cutover (apex A records, `www` CNAME, `public/CNAME`, HTTPS enforcement, and registrar/renewal notes) will be documented here in stage `BR-06`.
+**Domain**: `ph-composer.com`, registered at **DreamHost** (expires `2027-12-01`), **DNS Only** plan (no DreamHost hosting plan).
+
+**DNS records** (managed in the DreamHost panel):
+
+| Name | Type | Value | Purpose |
+| --- | --- | --- | --- |
+| `@` | `A` (x4) | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` | Apex domain to GitHub Pages |
+| `www` | `CNAME` | `ph-composer.github.io` | `www` subdomain to GitHub Pages |
+| `docs` | `CNAME` | `ph-composer.github.io` | Reserved for Track 3 docs hub (`BR-08`) |
+| `@` | `NS` (x3) | `ns1-3.dreamhost.com.` | DreamHost nameservers (do not touch) |
+
+**GitHub Pages config**: Source = GitHub Actions workflow, custom domain = `ph-composer.com`, HTTPS enforced.
 
 ## License and Trademark
 

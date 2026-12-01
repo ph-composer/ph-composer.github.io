@@ -3,6 +3,6 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   output: "static",
-  site: "https://ph-composer.github.io",
+  site: "https://ph-composer.com",
   integrations: [sitemap()],
 });

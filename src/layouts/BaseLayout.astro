@@ -20,7 +20,7 @@ const {
   pathname = Astro.url.pathname,
 } = Astro.props;
 
-const siteOrigin = Astro.site ?? new URL("https://ph-composer.github.io");
+const siteOrigin = Astro.site ?? new URL("https://ph-composer.com");
 const canonicalUrl = new URL(pathname, siteOrigin).toString();
 const ogImageUrl = new URL("/social-preview.png", siteOrigin).toString();
 ---
