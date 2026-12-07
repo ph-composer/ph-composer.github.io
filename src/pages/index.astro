@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const repoUrl = "https://github.com/ph-composer/ph-composer-skp";
 const releasesUrl = `${repoUrl}/releases`;
+const downloadUrl = `${repoUrl}/releases/latest/download/ph_composer.rbz`;
+const releaseNotesUrl = `${repoUrl}/releases/latest`;
 const helpUrl = `${repoUrl}/blob/main/docs/HELP.md`;
 const productUrl = `${repoUrl}/blob/main/docs/PRODUCT.md`;
 const statusUrl = `${repoUrl}/blob/main/planning/STATUS.md`;
@@ -24,11 +26,13 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
           writes HBJSON and a companion report.
         </p>
         <div class="button-row">
-          <a class="btn btn-primary" href={releasesUrl}>Download / Install</a>
+          <a class="btn btn-primary" href={downloadUrl}>Download the alpha</a>
           <a class="btn btn-secondary" href={repoUrl}>Contribute on GitHub</a>
         </div>
         <p class="hero-note">
-          Installation steps and troubleshooting live in <a href={helpUrl}>docs/HELP.md</a>.
+          Alpha build. Tested only on macOS with SketchUp 2026. See the
+          <a href={releaseNotesUrl}>release notes</a>, and <a href={helpUrl}>docs/HELP.md</a> for
+          installation and troubleshooting.
         </p>
       </div>
 
@@ -108,12 +112,16 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
       <div class="status-grid">
         <article class="status-card">
           <p class="status-label">Release</p>
-          <h3>In active development</h3>
+          <h3>Public alpha</h3>
           <p>
-            No <code>.rbz</code> release is published yet. Maintainers support development builds
-            from <code>main</code> until the first release. Check <a href={releasesUrl}>GitHub
-            Releases</a> for builds and <a href={statusUrl}>planning/STATUS.md</a> for acceptance
-            records.
+            <a href={downloadUrl}>Download the latest alpha</a>, then in SketchUp open Extension
+            Manager, choose Install Extension, and restart SketchUp. To upgrade, uninstall the old
+            build in Extension Manager, restart SketchUp, then install the new one.
+          </p>
+          <p>
+            An alpha may not open models made in an earlier alpha. Each release's
+            <a href={releasesUrl}>notes</a> say which earlier builds' models it opens. Acceptance
+            records are in <a href={statusUrl}>planning/STATUS.md</a>.
           </p>
         </article>
 
@@ -121,9 +129,8 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
           <p class="status-label">Platforms</p>
           <h3>macOS tested first</h3>
           <p>
-            Tested on SketchUp 2026 for macOS. The code targets SketchUp 2023 and later. SketchUp
-            2023 and Windows host testing are still open, so the first release candidate is
-            macOS-only.
+            Tested only on macOS with SketchUp 2026. Windows and other SketchUp versions are not
+            yet verified.
           </p>
         </article>
 
