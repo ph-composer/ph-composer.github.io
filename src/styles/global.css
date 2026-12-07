@@ -1,4 +1,4 @@
-@import "./brand.css";
+@import "./tokens.css";
 
 *,
 *::before,
@@ -15,7 +15,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--phc-font-sans);
+  font-family: var(--font-web);
   font-weight: 400;
   line-height: 1.6;
   color: var(--phc-ink);
@@ -132,7 +132,7 @@ button:focus-visible {
 }
 
 .site-nav a.nav-repo {
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.85rem;
   padding: 6px 12px;
   border: 1px solid var(--phc-border);
@@ -147,7 +147,7 @@ button:focus-visible {
 /* Eyebrow & headings */
 .eyebrow {
   margin: 0 0 12px;
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -193,7 +193,7 @@ h3 {
   gap: 8px;
   padding: 12px 22px;
   border-radius: 7px;
-  font-family: var(--phc-font-sans);
+  font-family: var(--font-web);
   font-size: 0.975rem;
   font-weight: 700;
   line-height: 1.2;
@@ -249,7 +249,7 @@ h3 {
   padding: 4px 10px;
   background: var(--phc-surface);
   border: 1px solid var(--phc-maple-deep);
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -446,7 +446,7 @@ h3 {
 
 .shot-zoom-hint {
   flex-shrink: 0;
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.72rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -500,7 +500,7 @@ h3 {
   border: 1px solid var(--phc-espresso);
   background: var(--phc-surface);
   color: var(--phc-espresso);
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
@@ -541,7 +541,7 @@ h3 {
 }
 
 .card-index {
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--phc-orange-text);
@@ -617,7 +617,7 @@ h3 {
 }
 
 .status-label {
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.78rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -732,7 +732,7 @@ h3 {
 }
 
 .doc-links .doc-path {
-  font-family: var(--phc-font-mono);
+  font-family: var(--font-web-mono);
   font-size: 0.78rem;
   color: #d9a66b;
 }

@@ -7,7 +7,7 @@ Public landing page for PH-Composer, deployed to GitHub Pages via GitHub Actions
 - **Framework**: Astro 5 (`output: "static"`) with `@astrojs/sitemap`
 - **Package manager**: `pnpm`
 - **Fonts**: Self-hosted Figtree (400, 500, 700) and DM Mono (400, 500) via `@fontsource` (zero third-party font requests)
-- **Brand assets**: Vendored from `brand/` in [`ph-composer/ph-composer-design-system`](https://github.com/ph-composer/ph-composer-design-system) (formerly `ph-composer/brand`)
+- **Brand assets and tokens**: Vendored from `design-system/` in [`ph-composer/ph-composer-design-system`](https://github.com/ph-composer/ph-composer-design-system): the images under `public/` from `design-system/assets/`, and `src/styles/tokens.css` (the brand palette as `--phc-*`, Figtree as `--font-web`, DM Mono as `--font-web-mono`) from `design-system/tokens.css`. Do not edit `tokens.css` here; change `tokens.json` there and copy the regenerated file.
 
 ## Development
 
@@ -43,4 +43,4 @@ Automated via `.github/workflows/deploy.yml` on push to `main`:
 
 ## License and Trademark
 
-Source code and documentation in `ph-composer/ph-composer-skp` are licensed under `AGPL-3.0-or-later`. The "PH-Composer" name and Open Floorplan mark are reserved for official releases; see [`brand/BRAND_USAGE.md`](https://github.com/ph-composer/ph-composer-design-system/blob/main/brand/BRAND_USAGE.md) in the design system repository.
+Source code and documentation in `ph-composer/ph-composer-skp` are licensed under `AGPL-3.0-or-later`. The "PH-Composer" name and Open Floorplan mark are reserved for official releases; see [`design-system/brand.md`](https://github.com/ph-composer/ph-composer-design-system/blob/main/design-system/brand.md#4-name-and-trademark-policy) in the design system repository.
