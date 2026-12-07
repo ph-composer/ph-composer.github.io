@@ -293,14 +293,11 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
-  background: var(--phc-surface-tinted);
-  border: 1px solid var(--phc-border);
 }
 
 .hero-art img {
   width: 100%;
-  max-width: 390px;
+  max-width: 460px;
   height: auto;
 }
 
