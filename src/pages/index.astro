@@ -5,6 +5,8 @@ const repoUrl = "https://github.com/ph-composer/ph-composer-skp";
 const releasesUrl = `${repoUrl}/releases`;
 const downloadUrl = `${repoUrl}/releases/latest/download/ph_composer.rbz`;
 const releaseNotesUrl = `${repoUrl}/releases/latest`;
+const issuesUrl = `${repoUrl}/issues`;
+const licenseUrl = `${repoUrl}/blob/main/LICENSE`;
 const helpUrl = `${repoUrl}/blob/main/docs/HELP.md`;
 const productUrl = `${repoUrl}/blob/main/docs/PRODUCT.md`;
 const statusUrl = `${repoUrl}/blob/main/planning/STATUS.md`;
@@ -12,27 +14,45 @@ const devUrl = `${repoUrl}/blob/main/docs/DEVELOPMENT.md`;
 const apiUrl = `${repoUrl}/blob/main/docs/API_QUICKSTART.md`;
 const dcoUrl = `${repoUrl}/blob/main/docs/DCO.md`;
 const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
+const c3rroUrl = "https://c3rro.com/";
+const metrUrl = "https://www.phius.org/resources/tools-and-support/metr";
+const wufiUrl = "https://wufi.de/en/";
+const contactEmail = "phtools@bldgtyp.com";
+const mailtoTestingUrl = `mailto:${contactEmail}?subject=PH-Composer%20testing`;
+const mailtoFeedbackUrl = `mailto:${contactEmail}?subject=PH-Composer%20feedback`;
+const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collaboration`;
 ---
 
 <BaseLayout>
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">PH-Composer for SketchUp</p>
-        <h1>Model passive buildings in SketchUp.</h1>
+        <div class="hero-kicker">
+          <p class="eyebrow">PH-Composer for SketchUp</p>
+          <span class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            In Active Development · Alpha Testing
+          </span>
+        </div>
+        <h1>The free, open-source SketchUp toolkit for METr.</h1>
         <p class="hero-lead">
-          PH-Composer for SketchUp is a free, open-source extension for authoring Phius passive
-          building models. The SKP file holds the geometry, definitions, and assignments. Export
-          writes HBJSON and a companion report.
+          <strong>PH-Composer for SketchUp</strong> is the new passive-building modeling toolkit designed for
+          real-world workflows. Model your full building inside SketchUp, then easily export to <a href={metrUrl}>METr</a>
+          directly. Built from the ground up with extension and customization in mind, this free and open-source toolkit is
+          made by modelers, for modelers.
+        </p>
+        <p class="hero-note">
+          The <a href={releaseNotesUrl}>public alpha</a> is available now: if you are a team interested
+          in trying out this early version, give it a try and get in touch!
         </p>
         <div class="button-row">
           <a class="btn btn-primary" href={downloadUrl}>Download the alpha</a>
-          <a class="btn btn-secondary" href={repoUrl}>Contribute on GitHub</a>
+          <a class="btn btn-secondary" href={mailtoTestingUrl}>Email {contactEmail}</a>
         </div>
         <p class="hero-note">
           Alpha build. Tested only on macOS with SketchUp 2026. See the
-          <a href={releaseNotesUrl}>release notes</a>, and <a href={helpUrl}>docs/HELP.md</a> for
-          installation and troubleshooting.
+          <a href={releaseNotesUrl}>release notes</a>, <a href={helpUrl}>docs/HELP.md</a> for
+          installation and troubleshooting, or browse the source on <a href={repoUrl}>GitHub</a>.
         </p>
       </div>
 
@@ -47,50 +67,200 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
     </div>
   </section>
 
-  <section id="what-it-does" class="band band-white">
+  <section id="why" class="band band-white">
     <div class="container">
       <div class="section-header">
-        <p class="eyebrow">What it does</p>
-        <h2>Built around the SketchUp model</h2>
+        <p class="eyebrow">Why did we build PH-Composer?</p>
+        <h2>Because real-world models need more than just geometry</h2>
         <p>
-          All model data stays in the SKP file and passes Export preflight before writing HBJSON.
+          The existing SketchUp plugin for WUFI-Passive is great, but is limited to geometry only. We wanted more! 
+          PH-Composer adds support for the entire passive-building model and all its attributes, all in one place.
         </p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card why-card-problem">
+          <!-- <p class="status-label">The bottleneck today</p> -->
+          <h3>Geometry, PLUS</h3>
+          <p>
+            Modeling building geometry is the first step. But then comes all the rest: the interior spaces, the 
+            ventilation flow rates, the hot-water systems and piping, the ERVs and the ducting, the assemblies, the 
+            window and door components, the thermal bridges, the climate, the mechanical equipment, the appliances,
+            and everything else. We want a single place where we can model geometry <strong>and</strong> everything
+            else that goes into a complete METr model.
+          </p>
+        </article>
+
+        <article class="why-card why-card-solution">
+          <!-- <p class="status-label">One model in SketchUp</p> -->
+          <h3>Put everything at your fingertips</h3>
+          <p>
+            Passive building modeling workflows are split across multiple apps, spreadsheets, and
+            standalone calculators. We want a single place where we can integrate these calculators and
+            protocols so we never have to go hunting for the right one again. Automatic checks for things
+            like window thermal comfort and condensation mean we get fast feedback right away for
+            certification red flags.
+          </p>
+        </article>
+      </div>
+
+      <div class="community-strip">
+        <p class="status-label">Community-made, Community-focused</p>
+        <p>
+          PH-Composer is built so Passive House consultants, modelers, and developers can create
+          the tools our industry needs, together. Built-in features use the same open extension
+          contracts available to third-party features, library providers, and exporters. PH-Composer doesn't 
+          have the feature you need? Add it!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-it-does" class="band band-tinted">
+    <div class="container">
+      <div class="section-header">
+        <!-- <p class="eyebrow">What it does</p> -->
+        <h2>Built for real workflows and open to extension</h2>
+        <p>
+          Keep all the model data together in one SketchUp file, check it before export, and adapt the toolkit to your
+          practice and workflows.
+        </p>
+      </div>
+
+      <div class="shot-showcase">
+        <figure class="shot-card shot-lead">
+          <button
+            type="button"
+            class="shot-trigger"
+            data-lightbox-src="/img/screenshots/zones-overview.webp"
+            data-lightbox-alt="PH-Composer Zones panel beside SketchUp 2026 showing a multi-level building coloured by surface type with a selected exterior wall highlighted in cyan."
+            data-lightbox-title="Zones, Faces, and live SketchUp selection"
+            data-lightbox-caption="Build your envelope geometry into Zones, classify Faces, assign Assemblies, and apply custom QA/QC visualization directly inside SketchUp."
+            aria-label="Enlarge screenshot: Zones, Faces, and live SketchUp selection"
+          >
+            <img
+              src="/img/screenshots/zones-overview.webp"
+              alt="PH-Composer Zones panel beside SketchUp 2026 showing a multi-level building coloured by surface type with a selected exterior wall highlighted in cyan."
+              width="1891"
+              height="1064"
+              loading="eager"
+              decoding="async"
+            />
+          </button>
+          <figcaption class="shot-caption">
+            <div>
+              <strong>Zones, Faces, and live SketchUp selection</strong>
+              <p>
+                Build your envelope geometry into Zones, classify Faces, assign Assemblies, and
+                apply custom QA/QC visualization directly inside SketchUp.
+              </p>
+            </div>
+            <span class="shot-zoom-hint" aria-hidden="true">Click to enlarge</span>
+          </figcaption>
+        </figure>
+
+        <div class="shot-row">
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="/img/screenshots/assemblies-builder.webp"
+              data-lightbox-alt="PH-Composer Assemblies tab showing a 2x4 framed wall cross-section with mineral wool cavity insulation, calculated U-values, and the Material Library beside the 3D SketchUp model."
+              data-lightbox-title="Layered assembly builder"
+              data-lightbox-caption="Build opaque wall, roof, and slab assemblies with framing cavities, live U-value readouts, and an editable local Material Library."
+              aria-label="Enlarge screenshot: Layered assembly builder"
+            >
+              <img
+                src="/img/screenshots/assemblies-builder.webp"
+                alt="PH-Composer Assemblies tab showing a 2x4 framed wall cross-section with mineral wool cavity insulation, calculated U-values, and the Material Library beside the 3D SketchUp model."
+                width="1896"
+                height="1060"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption class="shot-caption">
+              <div>
+                <strong>Layered assembly builder</strong>
+                <p>
+                  Build opaque wall, roof, and slab assemblies with framing cavities, live U-value
+                  readouts, and an editable local Material Library.
+                </p>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="/img/screenshots/window-types.webp"
+              data-lightbox-alt="PH-Composer Window Types tab showing a three-sash window elevation diagram with Uw and Uw,installed readouts beside the matching selected window in SketchUp."
+              data-lightbox-title="Window Types and installed U-values"
+              data-lightbox-caption="Configure multi-sash elevations, glazing, frame widths, and psi-install values beside the linked window geometry in SketchUp."
+              aria-label="Enlarge screenshot: Window Types and installed U-values"
+            >
+              <img
+                src="/img/screenshots/window-types.webp"
+                alt="PH-Composer Window Types tab showing a three-sash window elevation diagram with Uw and Uw,installed readouts beside the matching selected window in SketchUp."
+                width="1909"
+                height="1119"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <figcaption class="shot-caption">
+              <div>
+                <strong>Window Types and installed U-values</strong>
+                <p>
+                  Configure multi-sash elevations, glazing, frame widths, and psi-install values
+                  beside the linked window geometry in SketchUp.
+                </p>
+              </div>
+              <span class="shot-zoom-hint" aria-hidden="true">Click to enlarge</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="card-grid">
         <article class="feature-card">
           <span class="card-index">01</span>
-          <h3>Stored in the SKP file</h3>
+          <h3>Full building model in the SKP</h3>
           <p>
             Group envelope geometry into Zones, classify Faces, solve adjacencies, and assign
             Assemblies, Window Types, and thermal bridge psi-values. Add Shading surfaces, Spaces
-            with iCFA and ventilation rates, Programs, and Mechanical equipment in the same SKP.
+            with iCFA and ventilation rates, Climate settings, Programs, and Mechanical equipment in
+            the same file.
           </p>
         </article>
 
         <article class="feature-card">
           <span class="card-index">02</span>
-          <h3>Editable local libraries</h3>
+          <h3>Customizable, editable libraries</h3>
           <p>
             Enter Materials, Assemblies, and Window Types by hand, or copy them from a local
-            library JSON file or hosted provider. Imported records stay editable in the SKP.
+            library JSON file or hosted provider. Imported records stay editable inside the SKP.
           </p>
         </article>
 
         <article class="feature-card">
           <span class="card-index">03</span>
-          <h3>HBJSON export and preflight</h3>
+          <h3>Preflight checks, HBJSON, and METr export</h3>
           <p>
             Run Export preflight to catch blocking findings before writing HBJSON and a companion
-            report. Downstream Passive House exporters consume the HBJSON output.
+            report, or run Export METr to write a <code>.metr.json</code> file beside them.
+            Downstream Passive House exporters also consume the HBJSON output.
           </p>
         </article>
 
         <article class="feature-card">
           <span class="card-index">04</span>
-          <h3>Local agent interface</h3>
+          <h3>Extensible contracts and agent access</h3>
           <p>
-            Connect local scripts and coding agents to the running SketchUp model through
+            Build custom features, library providers, or exporters on the same contribution
+            contracts used by built-in tools. Connect local scripts and coding agents through
             user-approved grants and a documented local HTTP/JSON interface.
           </p>
         </article>
@@ -102,16 +272,48 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
     </div>
   </section>
 
-  <section id="status" class="band band-tinted">
+  <section id="testing" class="band band-white">
     <div class="container">
       <div class="section-header">
-        <p class="eyebrow">Project status</p>
-        <h2>Current release state and tested platforms</h2>
+        <!-- <p class="eyebrow">Open testing &amp; status</p> -->
+        <h2>Try it now and tell us what you find</h2>
+        <p>
+          PH-Composer is open source and open to anyone who wants to install it and test it on a
+          building model. We are actively developing the extension and looking for early feedback
+          from Passive House modelers and developers.
+        </p>
       </div>
 
-      <div class="status-grid">
+      <div class="testing-callout">
+        <div class="testing-copy">
+          <!-- <p class="status-label">Direct feedback</p> -->
+          <h3>Write to us at {contactEmail}</h3>
+          <p>
+            If you try PH-Composer on a project or want to get involved, email us directly. Tell us
+            how it fits your workflow and where it breaks or gets in the way. We also want to hear
+            from anyone interested in testing on Windows or SketchUp 2023, or in building library
+            providers and exporters.
+          </p>
+          <div class="button-row">
+            <a class="btn btn-primary" href={mailtoFeedbackUrl}>Email {contactEmail}</a>
+            <a class="btn btn-secondary" href={issuesUrl}>Open a GitHub issue</a>
+          </div>
+        </div>
+
+        <div class="testing-checklist">
+          <p class="status-label">Helpful details to share</p>
+          <ul>
+            <li>Your SketchUp version and operating system</li>
+            <li>The building type and modeling steps you tested</li>
+            <li>Any bugs or rough spots in the workflow</li>
+            <li>Whether you want to test upcoming builds or contribute code</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="status" class="status-grid">
         <article class="status-card">
-          <p class="status-label">Release</p>
+          <!-- <p class="status-label">Release</p> -->
           <h3>Public alpha</h3>
           <p>
             <a href={downloadUrl}>Download the latest alpha</a>, then in SketchUp open Extension
@@ -126,7 +328,7 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
         </article>
 
         <article class="status-card">
-          <p class="status-label">Platforms</p>
+          <!-- <p class="status-label">Platforms</p> -->
           <h3>macOS tested first</h3>
           <p>
             Tested only on macOS with SketchUp 2026. Windows and other SketchUp versions are not
@@ -135,11 +337,61 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
         </article>
 
         <article class="status-card">
-          <p class="status-label">Independence</p>
-          <h3>Standalone project</h3>
+          <!-- <p class="status-label">Independence</p> -->
+          <h3>Standalone open-source project</h3>
           <p>
-            Started by <a href="https://www.bldgtyp.com">BLDGTYP, LLC</a>. PH-Composer is
-            independent of Phius and separate from PH-Tools.
+            Started by <a href="https://www.bldgtyp.com">BLDGTYP, LLC</a>. We coordinate with
+            <a href={c3rroUrl}>C3RRO</a>, the developers behind <a href={metrUrl}>METr</a>, while
+            remaining independent of Phius, C3RRO, and PH-Tools.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band band-tinted">
+    <div class="container">
+      <div class="section-header">
+        <!-- <p class="eyebrow">Common questions</p> -->
+        <h2>Free, open source, and built for the ecosystem</h2>
+      </div>
+
+      <div class="faq-grid">
+        <article class="faq-card">
+          <h3>Sure... but, is it really free?</h3>
+          <p>
+            Yes. PH-Composer for SketchUp is 100% free and 100% open source under the
+            <a href={licenseUrl}>AGPL-3.0-or-later</a> license. There is no paid tier, no
+            subscription, and no license key. You can install it, use it on commercial projects,
+            inspect the source code, and modify it under the license terms.
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <h3>Does PH-Composer replace METr?</h3>
+          <p>
+            No! You still need a valid METr subscription license in order to run any calculations.
+            PH-Composer is merely a user interface that allows you to build your METr models in a new way.
+            PH-Composer does not provide any calculations itself. For this, you still need METr.
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <h3>Is PH-Composer made by Phius or C3RRO?</h3>
+          <p>
+            No. PH-Composer was started by <a href="https://www.bldgtyp.com">BLDGTYP, LLC</a> as an
+            independent open-source project. <a href={c3rroUrl}>C3RRO</a> has supported
+            this community effort, and we coordinate where helpful. PH-Composer is
+            independent of Phius and C3RRO, so please don't yell at them if anything here doesn't work properly.
+          </p>
+        </article>
+
+        <article class="faq-card">
+          <h3>How can I get involved?</h3>
+          <p>
+            Any way you want! Get in touch via <a href={mailtoFeedbackUrl}>{contactEmail}</a> to discuss.
+            Testing real models, building custom library providers, or adding new features can all help
+            to drive the project forward.
           </p>
         </article>
       </div>
@@ -150,11 +402,15 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
     <div class="container">
       <div class="contribute-panel">
         <div>
-          <p class="eyebrow">Build on it</p>
-          <h2>The ground floor is in.</h2>
+          <p class="eyebrow">The foundation is in</p>
+          <h2>Build on it.</h2>
           <p>
-            Bring the next block: a feature, a library provider, or an exporter. Built-in features
-            register through the same contribution contracts as third-party extensions.
+            Bring the next piece: add a new feature, build a new library provider, or test different types of models.
+          </p>
+          <p class="contribute-contact">
+            Want to talk through an idea or get involved? Want to discuss what your team needs to help 
+            improve and streamline your modeling workflows? Email
+            <a href={mailtoContributeUrl}>{contactEmail}</a>.
           </p>
         </div>
 
@@ -187,4 +443,43 @@ const securityUrl = `${repoUrl}/blob/main/docs/SECURITY.md`;
       </div>
     </div>
   </section>
+
+  <dialog id="screenshot-lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <div class="lightbox-meta">
+        <strong id="lightbox-title"></strong>
+        <p id="lightbox-caption"></p>
+      </div>
+      <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <script is:inline>
+    (() => {
+      const dialog = document.getElementById("screenshot-lightbox");
+      const img = document.getElementById("lightbox-img");
+      const title = document.getElementById("lightbox-title");
+      const caption = document.getElementById("lightbox-caption");
+      const closeBtn = document.getElementById("lightbox-close");
+      if (!dialog || !img || !title || !caption || !closeBtn) return;
+
+      document.querySelectorAll(".shot-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          img.src = btn.dataset.lightboxSrc || "";
+          img.alt = btn.dataset.lightboxAlt || "";
+          title.textContent = btn.dataset.lightboxTitle || "";
+          caption.textContent = btn.dataset.lightboxCaption || "";
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    })();
+  </script>
 </BaseLayout>
