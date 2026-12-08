@@ -1,0 +1,6 @@
+Contact: https://github.com/ph-composer/ph-composer-skp/security/advisories/new
+Contact: mailto:phtools@bldgtyp.com
+Policy: https://github.com/ph-composer/ph-composer-skp/blob/main/docs/SECURITY.md
+Canonical: https://ph-composer.com/.well-known/security.txt
+Preferred-Languages: en
+Expires: 2027-12-01T00:00:00Z
