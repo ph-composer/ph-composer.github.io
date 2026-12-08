@@ -316,14 +316,20 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
           <!-- <p class="status-label">Release</p> -->
           <h3>Public alpha</h3>
           <p>
-            <a href={downloadUrl}>Download the latest alpha</a>, then in SketchUp open Extension
-            Manager, choose Install Extension, and restart SketchUp. To upgrade, uninstall the old
-            build in Extension Manager, restart SketchUp, then install the new one.
+            Back up your <code>.skp</code> before opening it in an alpha build. Models saved with one
+            alpha may fail to open in another. See the <a href={releasesUrl}>release notes</a> for
+            compatibility and the <a href={statusUrl}>project status</a> for verification.
           </p>
           <p>
-            An alpha may not open models made in an earlier alpha. Each release's
-            <a href={releasesUrl}>notes</a> say which earlier builds' models it opens. Acceptance
-            records are in <a href={statusUrl}>planning/STATUS.md</a>.
+            <a href={downloadUrl}>Download the latest alpha</a>. In Terminal, run
+            <code>shasum -a 256 ph_composer.rbz</code> from the download folder and compare it with the
+            SHA-256 in the matching release notes. Install only if they match.
+          </p>
+          <p>
+            In SketchUp, choose Install Extension in Extension Manager. Alpha packages are unsigned
+            by Trimble. If SketchUp blocks PH-Composer, choose Approve Unidentified Extensions in
+            Extension Manager settings, restart SketchUp, and approve PH-Composer.
+            See the <a href={helpUrl}>installation guide</a> for upgrades and troubleshooting.
           </p>
         </article>
 
@@ -368,11 +374,17 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
         </article>
 
         <article class="faq-card">
-          <h3>Does PH-Composer replace METr?</h3>
+          <h3>What should I verify before using an export?</h3>
           <p>
-            No! You still need a valid METr subscription license in order to run any calculations.
-            PH-Composer is merely a user interface that allows you to build your METr models in a new way.
-            PH-Composer does not provide any calculations itself. For this, you still need METr.
+            PH-Composer authors models. Simulation and compliance verification take place outside
+            the extension. Run simulations in METr with a valid subscription, and use the applicable
+            code or Phius certification process to verify compliance. You are
+            responsible for checking HBJSON, <code>.metr.json</code>, and companion reports before
+            using them for design, code compliance, or Phius certification.
+          </p>
+          <p>
+            PH-Composer is provided "AS IS," without warranty. See sections 15 and 16 of the
+            <a href={licenseUrl}>license</a>.
           </p>
         </article>
 

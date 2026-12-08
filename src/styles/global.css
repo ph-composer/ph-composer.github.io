@@ -664,6 +664,10 @@ h3 {
   color: var(--phc-ink-muted);
 }
 
+.faq-card p + p {
+  margin-top: 10px;
+}
+
 /* Contributor dark panel */
 .contribute-panel {
   background: var(--phc-espresso);
