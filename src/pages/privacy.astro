@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const repoUrl = "https://github.com/ph-composer/ph-composer-skp";
+const detailsUrl = `${repoUrl}/blob/main/docs/PRIVACY.md`;
+const pagesDataUrl =
+  "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection";
+---
+
+<BaseLayout
+  title="Privacy and data handling | PH-Composer"
+  description="What the PH-Composer website and SketchUp extension store and send."
+  pathname="/privacy/"
+>
+  <article class="band band-white">
+    <div class="container privacy">
+      <h1>Privacy and data handling</h1>
+
+      <section>
+        <h2>Website</h2>
+        <p>
+          GitHub Pages hosts ph-composer.com. We serve fonts from this site and use neither analytics,
+          tracking scripts, nor cookies. <a href={pagesDataUrl}>GitHub logs visitors' IP addresses for
+          security</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>SketchUp extension</h2>
+        <p>
+          PH-Composer stores the building model in your <code>.skp</code> file. The bundled Pyodide
+          runtime translates models on your computer. PH-Composer has no background telemetry or
+          automatic update checks.
+        </p>
+        <p>
+          When you choose <strong>Check for updates</strong>, SketchUp makes a GET request to
+          <code>https://ph-composer.com/latest.json</code>. GitHub receives normal connection
+          information, including your IP address and SketchUp's User-Agent. The request carries no
+          PH-Composer identifier, installed PH-Composer version, or model data.
+        </p>
+      </section>
+
+      <section>
+        <h2>Feedback</h2>
+        <p>
+          When you submit the <strong>Send Feedback</strong> form, PH-Composer sends an HTTPS POST to
+          the Cloudflare Worker at <code>https://feedback.bldgtyp.com/v1/submit</code>. It sends your
+          category and message, plus the PH-Composer product name, version, build, and commit when
+          known. It includes the SketchUp version, platform, Ruby version, support status, and, when
+          available, the active PH-Composer tab and selected incident reference.
+        </p>
+        <p>
+          You can include a reply email address. The extension keeps the draft in memory. It does
+          not save the address to disk. PH-Composer attaches the sanitized diagnostic report only
+          if you choose to include it. You can preview it first. Its limit is 256 KiB.
+        </p>
+        <p>
+          The Worker has request logging disabled. For rate limiting it derives an opaque Cloudflare
+          Durable Object ID from the connecting IP address. The object stores timestamps, and alarms
+          remove them after the rolling 24-hour window. The relay sends your message and any
+          attachment through <a href="https://resend.com/legal/privacy-policy">Resend</a> to
+          <a href="mailto:phtools@bldgtyp.com">phtools@bldgtyp.com</a>. Resend and the project mailbox
+          process the email and any reply address or attachment.
+        </p>
+        <p>
+          <a href={`${repoUrl}/issues`}>GitHub issues</a> are public. Use synthetic examples and
+          keep client <code>.skp</code> files, project names, tokens, and licensed data out of issues.
+        </p>
+      </section>
+
+      <section>
+        <h2>Optional connections</h2>
+        <p>
+          Agent Access listens on <code>127.0.0.1</code> when enabled and refuses requests carrying
+          an <code>Origin</code> header. A token limits which models and actions a connected agent
+          can access. Hosted libraries contact the third-party provider you configure, under that
+          provider's privacy policy. PH-Composer stores provider tokens in the operating system's
+          credential store.
+        </p>
+        <p>See <a href={detailsUrl}>privacy and data handling in the extension documentation</a>.</p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .privacy {
+    max-width: 48rem;
+    overflow-wrap: anywhere;
+  }
+
+  .privacy section {
+    margin-top: 2rem;
+  }
+
+  .privacy h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .privacy p + p {
+    margin-top: 0.75rem;
+  }
+</style>
