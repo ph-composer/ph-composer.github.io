@@ -19,7 +19,8 @@ Public landing site for PH-Composer at **[ph-composer.com](https://ph-composer.c
 
 ## Stack
 
-- **Framework:** Astro 5 (`output: "static"`) with `@astrojs/sitemap`
+- **Framework:** Astro 7 (`output: "static"`) with `@astrojs/sitemap`
+- **Node.js:** 24 LTS
 - **Package manager:** `pnpm`
 - **Fonts:** Self-hosted Figtree (400, 500, 700) and DM Mono (400, 500) via `@fontsource` (zero third-party font requests)
 - **Brand assets and tokens:** Vendored from `design-system/` in [`ph-composer/ph-composer-design-system`](https://github.com/ph-composer/ph-composer-design-system): the images under `public/` from `design-system/assets/`, and `src/styles/tokens.css` (the brand palette as `--phc-*`, Figtree as `--font-web`, DM Mono as `--font-web-mono`) from `design-system/tokens.css`. Do not edit `tokens.css` here; change `tokens.json` there and copy the regenerated file.
@@ -43,7 +44,7 @@ pnpm preview  # Preview built site
 
 ## Deployment
 
-Automated via `.github/workflows/deploy.yml` on push to `main`:
+The Pages workflow builds pull requests targeting `main`. Pushes to `main`, the daily schedule, and manual runs on `main` run the full deployment.
 
 1. `pnpm install --frozen-lockfile && pnpm build`
 2. `actions/upload-pages-artifact` uploads `dist/`

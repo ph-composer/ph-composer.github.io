@@ -5,7 +5,7 @@
 import type { APIRoute } from "astro";
 
 const RELEASES = "https://api.github.com/repos/ph-composer/ph-composer-skp/releases/latest";
-const TAG = /^v(\d+\.\d+\.\d+(?:(?:a|b|rc)[1-9]\d*)?)$/;
+const TAG = /^v((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:(?:a|b|rc)[1-9]\d*)?)$/;
 
 export const GET: APIRoute = async () => {
   const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
