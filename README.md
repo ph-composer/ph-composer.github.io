@@ -73,6 +73,8 @@ The Pages workflow builds pull requests targeting `main`. Pushes to `main`, the 
 
 ## License and Trademark
 
+This website's source code and documentation are licensed under [AGPL-3.0-or-later](LICENSE).
+
 Source code and documentation in `ph-composer/ph-composer-skp` are licensed under `AGPL-3.0-or-later`. The **PH-Composer** name and **Open Floorplan** mark are reserved for official releases; see [`design-system/brand.md`](https://github.com/ph-composer/ph-composer-design-system/blob/main/design-system/brand.md#4-name-and-trademark-policy) in the design system repository.
 
 Started by [BLDGTYP, LLC](https://www.bldgtyp.com).
