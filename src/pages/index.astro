@@ -371,7 +371,7 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
             </thead>
             <tbody>
               <tr>
-                <td><a href={releaseNotesUrl}>{release.version}</a>, the newest release</td>
+                <td><a href={`${releasesUrl}/tag/v${release.version}`}>{release.version}</a>, the newest release</td>
                 <td>{sketchupYears}</td>
                 <td>macOS. Windows is not tested</td>
                 <td>Apple silicon. Intel is not tested</td>
