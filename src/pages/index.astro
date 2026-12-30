@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { latestRelease, yearsText } from "../lib/release";
+
+const release = await latestRelease();
+const sketchupYears = yearsText(release.sketchup);
 
 const repoUrl = "https://github.com/ph-composer/ph-composer-skp";
 const releasesUrl = `${repoUrl}/releases`;
@@ -50,7 +54,7 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
           <a class="btn btn-secondary" href={mailtoTestingUrl}>Email {contactEmail}</a>
         </div>
         <p class="hero-note">
-          Alpha build. Tested only on macOS with SketchUp 2026. See the
+          Alpha build. Tested only on macOS with SketchUp {sketchupYears}. See the
           <a href={releaseNotesUrl}>release notes</a>, <a href={helpUrl}>docs/HELP.md</a> for
           installation and troubleshooting, or browse the source on <a href={repoUrl}>GitHub</a>.
         </p>
@@ -291,8 +295,8 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
           <p>
             If you try PH-Composer on a project or want to get involved, email us directly. Tell us
             how it fits your workflow and where it breaks or gets in the way. We also want to hear
-            from anyone interested in testing on Windows or SketchUp 2023, or in building library
-            providers and exporters.
+            from anyone interested in testing on Windows, or in building library providers and
+            exporters.
           </p>
           <div class="button-row">
             <a class="btn btn-primary" href={mailtoFeedbackUrl}>Email {contactEmail}</a>
@@ -337,8 +341,8 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
           <!-- <p class="status-label">Platforms</p> -->
           <h3>macOS tested first</h3>
           <p>
-            Tested only on macOS with SketchUp 2026. Windows and other SketchUp versions are not
-            yet verified.
+            Tested only on macOS with SketchUp {sketchupYears}. Windows and other SketchUp versions
+            are not yet verified. <a href="#versions">See the version table</a>.
           </p>
         </article>
 
@@ -351,6 +355,50 @@ const mailtoContributeUrl = `mailto:${contactEmail}?subject=PH-Composer%20collab
             remaining independent of Phius, C3RRO, and PH-Tools.
           </p>
         </article>
+      </div>
+
+      <div id="versions" class="versions">
+        <h3>SketchUp versions</h3>
+        <div class="versions-scroll" role="region" aria-label="SketchUp versions" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">PH-Composer</th>
+                <th scope="col">SketchUp</th>
+                <th scope="col">Computer</th>
+                <th scope="col">Mac</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href={`${releasesUrl}/tag/v${release.version}`}>{release.version}</a>, the newest release</td>
+                <td>{sketchupYears}</td>
+                <td>macOS. Windows is not tested</td>
+                <td>Apple silicon. Intel is not tested</td>
+              </tr>
+              <tr>
+                <td><a href={`${releasesUrl}/tag/v0.2.0a5`}>0.2.0a5</a>, the last release built for these versions</td>
+                <td>2023 to 2025</td>
+                <td colspan="2">
+                  Never tested in these versions. Stay on it there, even if Check for updates offers a newer release
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        {
+          release.listed && (
+            <p>
+              PH-Composer needs SketchUp {release.sketchup[0]} or newer. In a newer SketchUp than the tested ones it
+              loads, and Help &amp; Diagnostics says that the version is not tested.
+            </p>
+          )
+        }
+        <p>
+          When you move to a new SketchUp version, install the same file there.
+          PH-Composer's display units, libraries, approved folders and agent tokens are set for each SketchUp
+          version, so they start fresh. Your models are not affected.
+        </p>
       </div>
     </div>
   </section>
